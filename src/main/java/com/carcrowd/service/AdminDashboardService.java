@@ -26,7 +26,7 @@ public class AdminDashboardService {
     @Transactional(readOnly = true)
     public DashboardMetricsDTO getDashboardMetrics() {
         long totalLeads = registrationRepository.count();
-        long activeCustomers = registrationRepository.countActiveCustomers();
+        long activeCustomers = registrationRepository.countByLeadStatus(LeadStatus.WAITING);
         long carsBought = registrationRepository.countByLeadStatus(LeadStatus.BOUGHT);
         long rejectedLeads = registrationRepository.countByLeadStatus(LeadStatus.CANCELLED);
         long newLeads = registrationRepository.countByLeadStatus(LeadStatus.JOINED);
