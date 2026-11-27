@@ -26,6 +26,9 @@ public class AdminDashboardService {
     @Transactional(readOnly = true)
     public DashboardMetricsDTO getDashboardMetrics() {
         long totalLeads = registrationRepository.count();
+        long activeCustomers = registrationRepository.countActiveCustomers();
+        long carsBought = registrationRepository.countByLeadStatus(LeadStatus.BOUGHT);
+        long rejectedLeads = registrationRepository.countByLeadStatus(LeadStatus.CANCELLED);
         long newLeads = registrationRepository.countByLeadStatus(LeadStatus.JOINED);
         long buyingNext30Days = registrationRepository.countBuyingWithin30Days();
         long carsWithDemand = registrationRepository.countDistinctCarsWithInterest();
@@ -80,6 +83,9 @@ public class AdminDashboardService {
 
         return new DashboardMetricsDTO(
             totalLeads,
+            activeCustomers,
+            carsBought,
+            rejectedLeads,
             newLeads,
             buyingNext30Days,
             carsWithDemand,

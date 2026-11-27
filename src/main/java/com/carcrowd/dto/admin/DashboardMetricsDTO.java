@@ -5,6 +5,9 @@ import java.util.Map;
 
 public class DashboardMetricsDTO {
     private long totalLeads;
+    private long activeCustomers;
+    private long carsBought;
+    private long rejectedLeads;
     private long newLeads;
     private long buyingNext30Days;
     private long carsWithDemand;
@@ -17,13 +20,47 @@ public class DashboardMetricsDTO {
     public DashboardMetricsDTO(long totalLeads, long newLeads, long buyingNext30Days, long carsWithDemand,
                                List<LeadSummaryDTO> recentRegistrations, List<PopularCarDemandDTO> popularCars,
                                Map<String, Long> demandByCity) {
+        this(totalLeads, 0, 0, 0, newLeads, buyingNext30Days, carsWithDemand, recentRegistrations, popularCars, demandByCity);
+    }
+
+    public DashboardMetricsDTO(long totalLeads, long activeCustomers, long carsBought, long rejectedLeads,
+                               long newLeads, long buyingNext30Days, long carsWithDemand,
+                               List<LeadSummaryDTO> recentRegistrations, List<PopularCarDemandDTO> popularCars,
+                               Map<String, Long> demandByCity) {
         this.totalLeads = totalLeads;
+        this.activeCustomers = activeCustomers;
+        this.carsBought = carsBought;
+        this.rejectedLeads = rejectedLeads;
         this.newLeads = newLeads;
         this.buyingNext30Days = buyingNext30Days;
         this.carsWithDemand = carsWithDemand;
         this.recentRegistrations = recentRegistrations;
         this.popularCars = popularCars;
         this.demandByCity = demandByCity;
+    }
+
+    public long getActiveCustomers() {
+        return activeCustomers;
+    }
+
+    public void setActiveCustomers(long activeCustomers) {
+        this.activeCustomers = activeCustomers;
+    }
+
+    public long getCarsBought() {
+        return carsBought;
+    }
+
+    public void setCarsBought(long carsBought) {
+        this.carsBought = carsBought;
+    }
+
+    public long getRejectedLeads() {
+        return rejectedLeads;
+    }
+
+    public void setRejectedLeads(long rejectedLeads) {
+        this.rejectedLeads = rejectedLeads;
     }
 
     public long getTotalLeads() {

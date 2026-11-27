@@ -40,6 +40,9 @@ public interface InterestRegistrationRepository extends JpaRepository<InterestRe
 
     long countByPurchaseTimeline(String purchaseTimeline);
 
+    @Query("SELECT COUNT(r) FROM InterestRegistration r WHERE r.leadStatus IS NULL OR (r.leadStatus <> com.carcrowd.entity.LeadStatus.CANCELLED AND r.leadStatus <> com.carcrowd.entity.LeadStatus.BOUGHT)")
+    long countActiveCustomers();
+
     @Query("SELECT COUNT(DISTINCT r.car.id) FROM InterestRegistration r WHERE r.leadStatus IS NULL OR r.leadStatus <> com.carcrowd.entity.LeadStatus.CANCELLED")
     long countDistinctCarsWithInterest();
 
