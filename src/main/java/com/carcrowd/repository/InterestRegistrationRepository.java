@@ -49,7 +49,7 @@ public interface InterestRegistrationRepository extends JpaRepository<InterestRe
     @Query("SELECT r.city, COUNT(r) FROM InterestRegistration r WHERE r.leadStatus IS NULL OR r.leadStatus <> com.carcrowd.entity.LeadStatus.CANCELLED GROUP BY r.city ORDER BY COUNT(r) DESC")
     List<Object[]> countRegistrationsByCity();
 
-    List<InterestRegistration> findTop10ByOrderByCreatedAtDesc();
+    List<InterestRegistration> findAllByOrderByCreatedAtDesc();
 
     long countByCarIdAndCreatedAtAfter(Long carId, LocalDateTime since);
 

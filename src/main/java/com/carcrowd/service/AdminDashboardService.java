@@ -33,8 +33,8 @@ public class AdminDashboardService {
         long buyingNext30Days = registrationRepository.countBuyingWithin30Days();
         long carsWithDemand = registrationRepository.countDistinctCarsWithInterest();
 
-        // 1. Recent Registrations
-        List<InterestRegistration> recentList = registrationRepository.findTop10ByOrderByCreatedAtDesc();
+        // 1. All Registrations (ordered by most recent)
+        List<InterestRegistration> recentList = registrationRepository.findAllByOrderByCreatedAtDesc();
         List<LeadSummaryDTO> recentDTOs = recentList.stream().map(r -> {
             String brandName = (r.getCar() != null && r.getCar().getBrand() != null) ? r.getCar().getBrand().getName() : "";
             String modelName = r.getCar() != null ? r.getCar().getModelName() : "";
